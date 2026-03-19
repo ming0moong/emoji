@@ -1,0 +1,22 @@
+{
+  "name": "Emoji Decor",
+  "short_name": "EmojiDecor",
+  "description": "사진에 어울리는 이모티콘을 자동 추천하고 스티커처럼 붙여 저장하는 귀여운 꾸미기 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e9eefc",
+  "theme_color": "#8fa6d8",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

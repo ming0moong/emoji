@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Emoji Decor</title>
+  <meta name="theme-color" content="#8fa6d8" />
+  <meta name="description" content="사진에 어울리는 이모티콘을 자동 추천하고 귀엽게 꾸미는 PWA 앱" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Emoji Decor" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">photo sticker studio</p>
+        <h1>Emoji Decor</h1>
+        <p class="subtitle">사진 업로드 → 자동 추천 → 드래그해서 꾸미기</p>
+      </div>
+      <button id="installBtn" class="ghost-btn hidden">앱 설치</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel-main">
+        <div class="upload-card">
+          <label for="imageInput" class="upload-zone" id="uploadZone">
+            <input id="imageInput" type="file" accept="image/*" />
+            <div class="upload-inner">
+              <div class="upload-icon">🖼️✨</div>
+              <strong>사진을 넣어주세요</strong>
+              <span>클릭하거나 파일을 드래그해서 업로드</span>
+            </div>
+          </label>
+
+          <div class="controls-row">
+            <button id="analyzeBtn" class="primary-btn" disabled>사진 분석하기</button>
+            <button id="saveBtn" class="secondary-btn" disabled>이미지 저장</button>
+            <button id="resetBtn" class="secondary-btn" disabled>스티커 초기화</button>
+          </div>
+        </div>
+
+        <div class="editor-card">
+          <div class="canvas-toolbar">
+            <div>
+              <strong>꾸미기 캔버스</strong>
+              <p id="statusText">사진을 업로드하면 시작할 수 있어요.</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="centerAllBtn" class="mini-btn" disabled>자동 배치</button>
+              <button id="randomMoodBtn" class="mini-btn" disabled>무드 추천</button>
+            </div>
+          </div>
+
+          <div class="editor-stage-wrap">
+            <div id="editorStage" class="editor-stage">
+              <img id="previewImage" alt="업로드한 사진 미리보기" />
+              <div id="stickerLayer" class="sticker-layer"></div>
+              <div id="emptyState" class="empty-state">
+                <div class="empty-emoji">🐹💫</div>
+                <p>여기에 사진이 표시돼요</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel panel-side">
+        <section class="side-card">
+          <div class="side-card-header">
+            <div>
+              <h2>AI 추천 이모티콘</h2>
+              <p id="analysisSummary">사진을 분석하면 어울리는 이모티콘을 추천해줘요.</p>
+            </div>
+            <span class="badge" id="moodBadge">대기 중</span>
+          </div>
+          <div id="recommendations" class="emoji-grid"></div>
+        </section>
+
+        <section class="side-card">
+          <div class="side-card-header">
+            <div>
+              <h2>빠른 무드 세트</h2>
+              <p>원하는 분위기를 바로 추가할 수 있어요.</p>
+            </div>
+          </div>
+          <div id="presetGrid" class="preset-grid"></div>
+        </section>
+
+        <section class="side-card">
+          <div class="side-card-header">
+            <div>
+              <h2>선택한 스티커 편집</h2>
+              <p>눌러서 선택한 뒤 크기와 회전을 조절해요.</p>
+            </div>
+          </div>
+          <div class="slider-group">
+            <label for="sizeRange">크기</label>
+            <input id="sizeRange" type="range" min="28" max="140" value="64" disabled />
+          </div>
+          <div class="slider-group">
+            <label for="rotateRange">회전</label>
+            <input id="rotateRange" type="range" min="-180" max="180" value="0" disabled />
+          </div>
+          <div class="slider-group">
+            <label for="opacityRange">투명도</label>
+            <input id="opacityRange" type="range" min="0.35" max="1" step="0.05" value="1" disabled />
+          </div>
+          <div class="controls-row compact">
+            <button id="duplicateBtn" class="secondary-btn" disabled>복제</button>
+            <button id="deleteBtn" class="danger-btn" disabled>삭제</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
